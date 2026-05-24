@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海→安吉 两天一夜自驾游方案 | 2026.5.30-5.31</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* === RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1a6b4a;
+            --primary-light: #2d9b6a;
+            --primary-dark: #0f4a33;
+            --accent: #f0a830;
+            --accent-light: #ffd280;
+            --bg-cream: #f8f5f0;
+            --bg-card: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-mid: #4a4a4a;
+            --text-light: #7a7a7a;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 8px 40px rgba(26,107,74,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        @font-face {
+            font-family: 'TencentSans';
+            src: local('TencentSans'), local('Tencent Sans');
+        }
+
+        body {
+            font-family: 'TencentSans', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            background: linear-gradient(135deg, #0f4a33 0%, #1a6b4a 40%, #2d9b6a 100%);
+            padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(3deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        /* === ROUTE OVERVIEW === */
+        .route-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .route-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .route-card { grid-template-columns: 1fr; }
+        }
+
+        .route-map {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: var(--radius-sm);
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .route-map svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .route-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .route-stat {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-cream);
+            border-radius: var(--radius-sm);
+        }
+
+        .route-stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: var(--primary);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .route-stat-text h4 { font-size: 0.85rem; color: var(--text-light); font-weight: 400; }
+        .route-stat-text p { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); }
+
+        /* === PLANS SECTION === */
+        .plans-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 3rem) clamp(3rem, 5vw, 4rem);
+        }
+
+        .plan-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .plan-tab {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .plan-tab:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .plan-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .plan-container {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .plan-container.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === PLAN HEADER === */
+        .plan-header {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .plan-header { grid-template-columns: 1fr; }
+        }
+
+        .plan-name {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .plan-tagline {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .plan-budget {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .plan-budget-label { font-size: 0.8rem; opacity: 0.9; }
+        .plan-budget-amount { font-size: 1.8rem; font-weight: 900; }
+        .plan-budget-unit { font-size: 0.75rem; opacity: 0.8; }
+
+        /* === TIMELINE === */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-light), var(--accent));
+        }
+
+        .timeline-day {
+            margin-bottom: 2rem;
+        }
+
+        .timeline-day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .timeline-day-header::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-day-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+
+        .timeline-day-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-item:hover {
+            box-shadow: var(--shadow-hover);
+            border-left-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .timeline-item-time {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(26,107,74,0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .timeline-item-content h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .timeline-item-content p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        .timeline-item-cost {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(240,168,48,0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* === MAP SECTION === */
+        .plan-map {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            margin-top: 1.5rem;
+        }
+
+        .plan-map-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .map-canvas {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(180deg, #e3f2e1 0%, #c8e6c9 40%, #a5d6a7 100%);
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-point {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translate(-50%, -100%);
+            z-index: 2;
+        }
+
+        .map-pin {
+            width: 28px;
+            height: 28px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .map-pin span {
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .map-label {
+            margin-top: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: rgba(255,255,255,0.9);
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .map-route-line {
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* === COST BREAKDOWN === */
+        .cost-breakdown {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-top: 1.5rem;
+        }
+
+        .cost-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .cost-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-cream);
+            border-radius: var(--radius-sm);
+        }
+
+        .cost-item-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .cost-item-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* === HOTEL SECTION === */
+        .hotel-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .hotel-card { grid-template-columns: 1fr; }
+        }
+
+        .hotel-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .hotel-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .hotel-info .hotel-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hotel-info .hotel-desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer-tips {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow-soft);
+            text-align: left;
+        }
+
+        .footer-tips h3 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+        }
+
+        .footer-tips ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .footer-tips ul li {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .footer-tips ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* === ANIMATIONS === */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up:nth-child(2) { animation-delay: 0.1s; }
+        .fade-up:nth-child(3) { animation-delay: 0.2s; }
+        .fade-up:nth-child(4) { animation-delay: 0.3s; }
+        .fade-up:nth-child(5) { animation-delay: 0.4s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- === HERO SECTION === -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🚗 自驾旅行方案</div>
+        <h1>上海 → 安吉</h1>
+        <p class="hero-subtitle">两天一夜 · 竹乡山水 · 自然治愈之旅</p>
+        <div class="hero-info">
+            <div class="hero-info-item">📅 2026年5月30日 - 5月31日</div>
+            <div class="hero-info-item">🚗 自驾往返 · 约220km</div>
+            <div class="hero-info-item">🏨 住宿一晚 · 预算≤500元</div>
+            <div class="hero-info-item">⏱️ 单程约2.5-3小时</div>
+        </div>
+    </div>
+</section>
+
+<!-- === ROUTE OVERVIEW === -->
+<section class="route-section">
+    <h2 class="section-title">🗺️ 自驾路线概览</h2>
+    <p class="section-desc">上海 → G50沪渝高速/申苏浙皖高速 → 杭长高速 → 安吉北出口</p>
+    
+    <div class="route-card">
+        <div class="route-map">
+            <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background -->
+                <defs>
+                    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#1a6b4a;stop-opacity:0.8"/>
+                        <stop offset="100%" style="stop-color:#2d9b6a;stop-opacity:0.8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Route path -->
+                <path d="M 350 80 C 300 80, 280 100, 240 120 C 200 140, 160 160, 120 180 C 100 190, 80 200, 70 210" 
+                      fill="none" stroke="url(#roadGrad)" stroke-width="4" stroke-dasharray="8,4"
+                      stroke-linecap="round"/>
+                <!-- Shanghai -->
+                <circle cx="350" cy="80" r="12" fill="#1a6b4a"/>
+                <text x="350" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a1a">上海</text>
+                <text x="350" y="105" text-anchor="middle" font-size="9" fill="#666">出发点</text>
+                <!-- Huzhou -->
+                <circle cx="200" cy="140" r="6" fill="#f0a830"/>
+                <text x="200" y="128" text-anchor="middle" font-size="10" fill="#666">长兴/湖州</text>
+                <!-- Anji -->
+                <circle cx="70" cy="210" r="12" fill="#e74c3c"/>
+                <text x="70" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a1a">安吉</text>
+                <text x="70" y="235" text-anchor="middle" font-size="9" fill="#666">目的地</text>
+                <!-- Distance label -->
+                <rect x="180" y="160" width="80" height="22" rx="11" fill="white" opacity="0.9"/>
+                <text x="220" y="175" text-anchor="middle" font-size="10" font-weight="600" fill="#1a6b4a">≈220km</text>
+            </svg>
+        </div>
+        <div class="route-details">
+            <div class="route-stat">
+                <div class="route-stat-icon">📏</div>
+                <div class="route-stat-text">
+                    <h4>总里程（单程）</h4>
+                    <p>约220公里</p>
+                </div>
+            </div>
+            <div class="route-stat">
+                <div class="route-stat-icon">⏱️</div>
+                <div class="route-stat-text">
+                    <h4>预计行车时间</h4>
+                    <p>约2.5-3小时</p>
+                </div>
+            </div>
+            <div class="route-stat">
+                <div class="route-stat-icon">⛽</div>
+                <div class="route-stat-text">
+                    <h4>油费（往返）</h4>
+                    <p>约260元</p>
+                </div>
+            </div>
+            <div class="route-stat">
+                <div class="route-stat-icon">🛣️</div>
+                <div class="route-stat-text">
+                    <h4>高速过路费（往返）</h4>
+                    <p>约190元</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === PLANS SECTION === -->
+<section class="plans-section">
+    <h2 class="section-title">📋 三套方案对比</h2>
+    <p class="section-desc">根据不同偏好设计，点击切换查看详细行程</p>
+
+    <!-- Tabs -->
+    <div class="plan-tabs">
+        <button class="plan-tab active" onclick="switchPlan(0)">方案A · 经典山水</button>
+        <button class="plan-tab" onclick="switchPlan(1)">方案B · 网红打卡</button>
+        <button class="plan-tab" onclick="switchPlan(2)">方案C · 高空刺激</button>
+    </div>
+
+    <!-- === PLAN A === -->
+    <div class="plan-container active" id="plan-0">
+        <div class="plan-header">
+            <div>
+                <h3 class="plan-name">🌿 方案A：经典山水·竹海瀑布</h3>
+                <p class="plan-tagline">适合喜欢自然风光、轻度徒步的旅行者</p>
+            </div>
+            <div class="plan-budget">
+                <div class="plan-budget-label">预估总费用（2人）</div>
+                <div class="plan-budget-amount">¥1,280</div>
+                <div class="plan-budget-unit">含交通/门票/住宿/餐饮</div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 1</span>
+                    <span class="timeline-day-date">5月30日（周六）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">07:00</span>
+                        <div class="timeline-item-content">
+                            <h5>上海出发</h5>
+                            <p>G50沪渝高速 → 杭长高速 → 安吉北出口</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">10:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🎋 中国大竹海</h5>
+                            <p>《卧虎藏龙》拍摄地，万亩竹林漫步，感受竹海壮阔</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥88/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 午餐 · 当地农家菜</h5>
+                            <p>笋干烧肉、溪鱼、白茶鸡煲，品尝安吉特色</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥150</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">14:00</span>
+                        <div class="timeline-item-content">
+                            <h5>💧 藏龙百瀑</h5>
+                            <p>浙江最大瀑布群，长龙飞瀑落差60米，登山赏瀑2-3h</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥80/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">17:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🏨 入住酒店</h5>
+                            <p>全季安吉胜利西路酒店 / 安吉龙山亚朵酒店</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥380-450</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">18:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍜 晚餐 · 县城美食</h5>
+                            <p>逛安吉县城，品尝当地小吃</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥120</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 2</span>
+                    <span class="timeline-day-date">5月31日（周日）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">08:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🐼 安吉竹博园</h5>
+                            <p>竹文化主题园区，有熊猫馆和竹艺展览</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥80/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">11:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🏡 余村漫步</h5>
+                            <p>"两山理论"发源地，彩色田园道骑行，免费参观</p>
+                        </div>
+                        <span class="timeline-item-cost">免费</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 午餐 · 余村农家乐</h5>
+                            <p>生态有机餐，田园风光相伴</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥130</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">14:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🚗 返程回上海</h5>
+                            <p>沿原路返回，预计17:00前到达</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="plan-map">
+            <div class="plan-map-title">📍 行程地图标记</div>
+            <div class="map-canvas">
+                <svg viewBox="0 0 100 100" style="position:absolute;width:100%;height:100%;z-index:1;">
+                    <path d="M 85 20 C 70 25, 55 35, 40 45 C 35 48, 30 52, 25 55" stroke="#1a6b4a" stroke-width="0.8" fill="none" stroke-dasharray="2,1" opacity="0.6"/>
+                    <path d="M 25 55 L 30 62 L 22 70 L 35 65 L 25 55" stroke="#f0a830" stroke-width="0.5" fill="none" stroke-dasharray="1.5,1" opacity="0.5"/>
+                </svg>
+                <div class="map-point" style="left:85%;top:25%">
+                    <div class="map-pin" style="background:#1a6b4a"><span>出</span></div>
+                    <span class="map-label">上海</span>
+                </div>
+                <div class="map-point" style="left:30%;top:52%">
+                    <div class="map-pin" style="background:#e74c3c"><span>1</span></div>
+                    <span class="map-label">大竹海</span>
+                </div>
+                <div class="map-point" style="left:22%;top:68%">
+                    <div class="map-pin" style="background:#e74c3c"><span>2</span></div>
+                    <span class="map-label">藏龙百瀑</span>
+                </div>
+                <div class="map-point" style="left:35%;top:62%">
+                    <div class="map-pin" style="background:#f0a830"><span>🏨</span></div>
+                    <span class="map-label">住宿·县城</span>
+                </div>
+                <div class="map-point" style="left:28%;top:45%">
+                    <div class="map-pin" style="background:#9b59b6"><span>3</span></div>
+                    <span class="map-label">竹博园</span>
+                </div>
+                <div class="map-point" style="left:18%;top:58%">
+                    <div class="map-pin" style="background:#9b59b6"><span>4</span></div>
+                    <span class="map-label">余村</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel -->
+        <div class="hotel-card">
+            <div class="hotel-icon">🏨</div>
+            <div class="hotel-info">
+                <h4>推荐住宿：全季安吉胜利西路酒店 / 安吉龙山亚朵酒店</h4>
+                <span class="hotel-price">约¥380-450/晚</span>
+                <p class="hotel-desc">品牌连锁酒店，品质有保障，位于安吉县城中心，出行方便。含早餐、免费WiFi、免费停车。</p>
+            </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="cost-breakdown">
+            <h4 class="cost-title">💰 费用明细（2人）</h4>
+            <div class="cost-grid">
+                <div class="cost-item">
+                    <div class="cost-item-label">油费往返</div>
+                    <div class="cost-item-value">¥260</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">过路费往返</div>
+                    <div class="cost-item-value">¥190</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">门票（2人）</div>
+                    <div class="cost-item-value">¥496</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">住宿</div>
+                    <div class="cost-item-value">¥420</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">餐饮</div>
+                    <div class="cost-item-value">¥400</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label" style="font-weight:700;color:var(--primary)">合计</div>
+                    <div class="cost-item-value" style="color:var(--primary)">≈¥1,280*</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PLAN B === -->
+    <div class="plan-container" id="plan-1">
+        <div class="plan-header">
+            <div>
+                <h3 class="plan-name">📸 方案B：网红打卡·文艺治愈</h3>
+                <p class="plan-tagline">适合喜欢拍照打卡、网红景点、咖啡文化的旅行者</p>
+            </div>
+            <div class="plan-budget">
+                <div class="plan-budget-label">预估总费用（2人）</div>
+                <div class="plan-budget-amount">¥1,150</div>
+                <div class="plan-budget-unit">含交通/门票/住宿/餐饮</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 1</span>
+                    <span class="timeline-day-date">5月30日（周六）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">07:00</span>
+                        <div class="timeline-item-content">
+                            <h5>上海出发</h5>
+                            <p>G50沪渝高速 → 杭长高速 → 安吉</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">10:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🔵 深蓝计划 Deep Blue</h5>
+                            <p>矿坑蓝湖+工业风咖啡馆，"小冰岛"出片圣地</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥68/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 午餐 · 土菜馆</h5>
+                            <p>老李家土菜馆，装修有特色，当地人推荐</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥140</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">13:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🏕️ 小杭坑</h5>
+                            <p>"安吉小瑞士"，草原+水库+竹林，绝美拍照胜地</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥50/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">16:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍃 白茶观景台</h5>
+                            <p>万亩茶园尽收眼底，一片叶子咖啡馆，免费</p>
+                        </div>
+                        <span class="timeline-item-cost">免费</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">18:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🏨 入住民宿</h5>
+                            <p>安吉竹林主题民宿 / 山景园民宿</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥380-480</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">19:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🍜 晚餐 · 民宿餐厅</h5>
+                            <p>在民宿享用当地农家菜晚餐</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥120</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 2</span>
+                    <span class="timeline-day-date">5月31日（周日）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">08:30</span>
+                        <div class="timeline-item-content">
+                            <h5>☕ 瀑布咖啡 / 云崖瀑布咖啡</h5>
+                            <p>藏于山间的悬崖咖啡馆，听瀑布声品咖啡</p>
+                        </div>
+                        <span class="timeline-item-cost">消费约¥60</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">10:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🏡 余村漫步 + 青年图书馆</h5>
+                            <p>田园骑行、打卡电影院旧址、文创街区</p>
+                        </div>
+                        <span class="timeline-item-cost">免费</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 午餐</h5>
+                            <p>余村周边农家乐</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥120</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">14:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🚗 返程回上海</h5>
+                            <p>沿原路返回，预计17:00前到达</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="plan-map">
+            <div class="plan-map-title">📍 行程地图标记</div>
+            <div class="map-canvas">
+                <svg viewBox="0 0 100 100" style="position:absolute;width:100%;height:100%;z-index:1;">
+                    <path d="M 85 20 C 65 30, 45 40, 30 50" stroke="#1a6b4a" stroke-width="0.8" fill="none" stroke-dasharray="2,1" opacity="0.6"/>
+                    <path d="M 30 50 L 20 45 L 40 60 L 15 65 L 25 72 L 30 50" stroke="#3498db" stroke-width="0.5" fill="none" stroke-dasharray="1.5,1" opacity="0.5"/>
+                </svg>
+                <div class="map-point" style="left:85%;top:25%">
+                    <div class="map-pin" style="background:#1a6b4a"><span>出</span></div>
+                    <span class="map-label">上海</span>
+                </div>
+                <div class="map-point" style="left:20%;top:42%">
+                    <div class="map-pin" style="background:#3498db"><span>1</span></div>
+                    <span class="map-label">深蓝计划</span>
+                </div>
+                <div class="map-point" style="left:40%;top:58%">
+                    <div class="map-pin" style="background:#3498db"><span>2</span></div>
+                    <span class="map-label">小杭坑</span>
+                </div>
+                <div class="map-point" style="left:15%;top:62%">
+                    <div class="map-pin" style="background:#2ecc71"><span>3</span></div>
+                    <span class="map-label">白茶观景台</span>
+                </div>
+                <div class="map-point" style="left:32%;top:48%">
+                    <div class="map-pin" style="background:#f0a830"><span>🏨</span></div>
+                    <span class="map-label">住宿·民宿</span>
+                </div>
+                <div class="map-point" style="left:25%;top:70%">
+                    <div class="map-pin" style="background:#9b59b6"><span>4</span></div>
+                    <span class="map-label">瀑布咖啡</span>
+                </div>
+                <div class="map-point" style="left:18%;top:78%">
+                    <div class="map-pin" style="background:#9b59b6"><span>5</span></div>
+                    <span class="map-label">余村</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel -->
+        <div class="hotel-card">
+            <div class="hotel-icon">🏡</div>
+            <div class="hotel-info">
+                <h4>推荐住宿：安吉竹林主题民宿 / 山景园民宿</h4>
+                <span class="hotel-price">约¥380-480/晚</span>
+                <p class="hotel-desc">隐于竹海间的特色民宿，自然与艺术相融设计，含早餐。靠近南部景区，出行方便。</p>
+            </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="cost-breakdown">
+            <h4 class="cost-title">💰 费用明细（2人）</h4>
+            <div class="cost-grid">
+                <div class="cost-item">
+                    <div class="cost-item-label">油费往返</div>
+                    <div class="cost-item-value">¥260</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">过路费往返</div>
+                    <div class="cost-item-value">¥190</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">门票（2人）</div>
+                    <div class="cost-item-value">¥236</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">住宿</div>
+                    <div class="cost-item-value">¥430</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">餐饮+咖啡</div>
+                    <div class="cost-item-value">¥440</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label" style="font-weight:700;color:var(--primary)">合计</div>
+                    <div class="cost-item-value" style="color:var(--primary)">≈¥1,150*</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PLAN C === -->
+    <div class="plan-container" id="plan-2">
+        <div class="plan-header">
+            <div>
+                <h3 class="plan-name">🎢 方案C：高空刺激·云上体验</h3>
+                <p class="plan-tagline">适合喜欢户外运动、高空项目、寻求刺激的旅行者</p>
+            </div>
+            <div class="plan-budget">
+                <div class="plan-budget-label">预估总费用（2人）</div>
+                <div class="plan-budget-amount">¥1,680</div>
+                <div class="plan-budget-unit">含交通/门票/住宿/餐饮</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 1</span>
+                    <span class="timeline-day-date">5月30日（周六）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">06:30</span>
+                        <div class="timeline-item-content">
+                            <h5>上海出发（建议早出发）</h5>
+                            <p>G50沪渝高速 → 杭长高速 → 安吉山川乡方向</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">09:30</span>
+                        <div class="timeline-item-content">
+                            <h5>☁️ 云上草原（全天）</h5>
+                            <p>含缆车上下山，悬崖秋千、玻璃栈道、滑翔伞、高空项目</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥280/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 山顶午餐</h5>
+                            <p>云上草原景区内餐厅用餐</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥120</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">16:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🌄 云顶观景台</h5>
+                            <p>俯瞰竹海山峦，拍摄日落美景</p>
+                        </div>
+                        <span class="timeline-item-cost">含在门票内</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">17:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🏨 入住酒店</h5>
+                            <p>安吉开元嘉乐比度假酒店 / 山川乡附近酒店</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥450-500</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">19:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🍜 晚餐</h5>
+                            <p>酒店餐厅或附近餐馆</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥150</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <div class="timeline-day-header">
+                    <span class="timeline-day-label">Day 2</span>
+                    <span class="timeline-day-date">5月31日（周日）</span>
+                </div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">08:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🌊 长谷洞天</h5>
+                            <p>瀑布美景+溪流探索，轻度徒步1.5h</p>
+                        </div>
+                        <span class="timeline-item-cost">门票¥38/人</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">10:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🏡 余村 + 云下湖畔</h5>
+                            <p>湖畔休闲，可体验桨板水上运动</p>
+                        </div>
+                        <span class="timeline-item-cost">免费/桨板¥80</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">12:30</span>
+                        <div class="timeline-item-content">
+                            <h5>🍽️ 午餐</h5>
+                            <p>余村附近餐厅</p>
+                        </div>
+                        <span class="timeline-item-cost">约¥130</span>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-item-time">14:00</span>
+                        <div class="timeline-item-content">
+                            <h5>🚗 返程回上海</h5>
+                            <p>沿原路返回，预计17:00前到达</p>
+                        </div>
+                        <span class="timeline-item-cost">油费¥130</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="plan-map">
+            <div class="plan-map-title">📍 行程地图标记</div>
+            <div class="map-canvas">
+                <svg viewBox="0 0 100 100" style="position:absolute;width:100%;height:100%;z-index:1;">
+                    <path d="M 85 20 C 65 35, 45 45, 25 60" stroke="#1a6b4a" stroke-width="0.8" fill="none" stroke-dasharray="2,1" opacity="0.6"/>
+                    <path d="M 25 60 L 35 68 L 20 75 L 25 60" stroke="#e74c3c" stroke-width="0.5" fill="none" stroke-dasharray="1.5,1" opacity="0.5"/>
+                </svg>
+                <div class="map-point" style="left:85%;top:25%">
+                    <div class="map-pin" style="background:#1a6b4a"><span>出</span></div>
+                    <span class="map-label">上海</span>
+                </div>
+                <div class="map-point" style="left:25%;top:55%">
+                    <div class="map-pin" style="background:#e74c3c"><span>1</span></div>
+                    <span class="map-label">云上草原</span>
+                </div>
+                <div class="map-point" style="left:30%;top:62%">
+                    <div class="map-pin" style="background:#f0a830"><span>🏨</span></div>
+                    <span class="map-label">住宿·山川乡</span>
+                </div>
+                <div class="map-point" style="left:35%;top:68%">
+                    <div class="map-pin" style="background:#9b59b6"><span>2</span></div>
+                    <span class="map-label">长谷洞天</span>
+                </div>
+                <div class="map-point" style="left:20%;top:73%">
+                    <div class="map-pin" style="background:#9b59b6"><span>3</span></div>
+                    <span class="map-label">余村·云下湖畔</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel -->
+        <div class="hotel-card">
+            <div class="hotel-icon">🏔️</div>
+            <div class="hotel-info">
+                <h4>推荐住宿：安吉开元嘉乐比度假酒店 / 山川乡附近民宿</h4>
+                <span class="hotel-price">约¥450-500/晚</span>
+                <p class="hotel-desc">靠近云上草原景区，度假酒店氛围好，部分含温泉或泳池。免费停车，方便第二天继续游览。</p>
+            </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="cost-breakdown">
+            <h4 class="cost-title">💰 费用明细（2人）</h4>
+            <div class="cost-grid">
+                <div class="cost-item">
+                    <div class="cost-item-label">油费往返</div>
+                    <div class="cost-item-value">¥260</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">过路费往返</div>
+                    <div class="cost-item-value">¥190</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">门票（2人）</div>
+                    <div class="cost-item-value">¥636</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">住宿</div>
+                    <div class="cost-item-value">¥480</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label">餐饮</div>
+                    <div class="cost-item-value">¥400</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-label" style="font-weight:700;color:var(--primary)">合计</div>
+                    <div class="cost-item-value" style="color:var(--primary)">≈¥1,680*</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === COMPARISON TABLE === -->
+<section class="route-section">
+    <h2 class="section-title">⚖️ 三方案快速对比</h2>
+    <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:separate;border-spacing:0;background:white;border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden;font-size:0.88rem;">
+            <thead>
+                <tr style="background:var(--primary);color:white;">
+                    <th style="padding:14px 16px;text-align:left;">对比项</th>
+                    <th style="padding:14px 16px;text-align:center;">A · 经典山水</th>
+                    <th style="padding:14px 16px;text-align:center;">B · 网红打卡</th>
+                    <th style="padding:14px 16px;text-align:center;">C · 高空刺激</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom:1px solid #f0f0f0;">
+                    <td style="padding:12px 16px;font-weight:600;">总费用（2人）</td>
+                    <td style="padding:12px 16px;text-align:center;">≈¥1,280</td>
+                    <td style="padding:12px 16px;text-align:center;">≈¥1,150</td>
+                    <td style="padding:12px 16px;text-align:center;">≈¥1,680</td>
+                </tr>
+                <tr style="background:#fafafa;">
+                    <td style="padding:12px 16px;font-weight:600;">住宿预算</td>
+                    <td style="padding:12px 16px;text-align:center;">¥380-450</td>
+                    <td style="padding:12px 16px;text-align:center;">¥380-480</td>
+                    <td style="padding:12px 16px;text-align:center;">¥450-500</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px 16px;font-weight:600;">体力要求</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐⭐ 中等</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐ 轻松</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐⭐⭐ 较高</td>
+                </tr>
+                <tr style="background:#fafafa;">
+                    <td style="padding:12px 16px;font-weight:600;">核心体验</td>
+                    <td style="padding:12px 16px;text-align:center;">竹海+瀑布+熊猫</td>
+                    <td style="padding:12px 16px;text-align:center;">蓝湖+茶山+咖啡</td>
+                    <td style="padding:12px 16px;text-align:center;">悬崖秋千+缆车+水上</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px 16px;font-weight:600;">拍照指数</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐⭐</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐⭐⭐⭐</td>
+                    <td style="padding:12px 16px;text-align:center;">⭐⭐⭐⭐</td>
+                </tr>
+                <tr style="background:#fafafa;">
+                    <td style="padding:12px 16px;font-weight:600;">适合人群</td>
+                    <td style="padding:12px 16px;text-align:center;">家庭/中老年</td>
+                    <td style="padding:12px 16px;text-align:center;">情侣/闺蜜</td>
+                    <td style="padding:12px 16px;text-align:center;">年轻人/探险爱好者</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- === TIPS === -->
+<section class="footer">
+    <div class="footer-tips">
+        <h3>💡 出行小贴士</h3>
+        <ul>
+            <li>5月底安吉气温约20-28°C，适合穿轻薄长袖，建议带防晒霜和遮阳帽</li>
+            <li>周末出行建议7点前出发避开高峰，返程可选择16点前上高速</li>
+            <li>安吉山路平坦适合自驾，景区停车一般免费或¥10-20</li>
+            <li>建议提前在携程/美团预订景点门票，可享折扣优惠</li>
+            <li>山里便利店较少，出发前备好零食饮水和充电宝</li>
+            <li>酒店建议提前预订，周末旺季房源紧张</li>
+        </ul>
+    </div>
+    <p style="margin-top:1rem;font-size:0.8rem;color:#999;">* 费用为估算值，实际价格以当时预订为准 | 制作于 2026.05.24</p>
+</section>
+
+<script>
+    function switchPlan(index) {
+        // Update tabs
+        document.querySelectorAll('.plan-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === index);
+        });
+        // Update containers
+        document.querySelectorAll('.plan-container').forEach((container, i) => {
+            container.classList.toggle('active', i === index);
+        });
+    }
+</script>
+
+</body>
+</html>
